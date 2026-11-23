@@ -25,4 +25,4 @@ class Company(Base):
     name = Column(String, nullable=False, unique=True)
 
 
-    job = relationship('Jobs', back_populates='company')
+    jobs = relationship('Jobs', back_populates='company')
