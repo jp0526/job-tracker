@@ -15,7 +15,6 @@ class Jobs(Base):
     job_link = Column(String, nullable=True)
     #Foreign key
     company_id = Column(Integer, ForeignKey('company.id'), nullable=False)
-
     company = relationship('Company', back_populates='jobs')
 
 

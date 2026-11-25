@@ -1,5 +1,22 @@
 <h1>My Job tracker</h1>
 
 {% for job in jobs %}
-  <p>{{ job.name }} - {{ job.company }}</p>
+  <!--DISPLAYS JOBS-->
+  <p>{{ job.name }} - {{ job.company.name }}</p>
+
+  <!-- DELETE BUTTON -->
+  <form method="POST" action="{{ url_for('delete_job', job_id=job.id) }}">
+    <button type="submit">Delete</button>
+  </form>
+
+  <!--DISPLAY EDIT BUTTON-->
+  <form method="GET" action="{{ url_for('edit_application', job_id=job.id) }}">
+    <button type="submit">Edit</button>
+  </form>
+
+{% else %}
+  <p>No applications yet.</p>
 {% endfor %}
+
+<a href="{{ url_for('add_application') }}">Add application</a>
+

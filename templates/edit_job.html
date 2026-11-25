@@ -1,0 +1,6 @@
+<form method="post">
+    <input type="text" name="job_name" placeholder="Job title" value="{{ job.name }}">
+    <input type="text" name="company_name" placeholder="Company" value="{{ job.company.name}}">
+    <input type="date" name="date_applied" value="{{ job.date_applied }}">
+    <button type="submit">Update</button>
+</form>
