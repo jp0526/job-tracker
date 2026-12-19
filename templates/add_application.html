@@ -1,6 +1,38 @@
-<form method="post">
-    <input type="text" name="job_name" placeholder="Job title">
-    <input type="text" name="company_name" placeholder="Company">
-    <input type="date" name="date_applied">
-    <button type="submit">Add</button>
-</form>
+    <dialog id="add-dialog">
+        <form method="post" action="{{ url_for('add_application')}}">
+        <button type="button" id="close-btn">&times;</button>
+        <h2>Add Application</h2>
+        <input type="text" name="job_name" placeholder="Job title" required>
+        <input type="text" name="company_name" placeholder="Company" required>
+        <input type="date" name="date_applied" required>
+        <details class="optional-fields">
+            <summary>Additional Information (Optional)</summary>
+
+            <div class="optional-fields-content">
+
+                <label for="add-description">Job Description</label>
+                <textarea id="add-description"
+                        name="description"
+                        rows="3"></textarea>
+
+                <label for="add-followup-date">Follow-up Date</label>
+                <input type="date"
+                    id="add-followup-date"
+                    name="followup_date">
+
+                <label for="add-job-link">Job Posting Link</label>
+                <input type="url"
+                    id="add-job-link"
+                    name="job_link"
+                    placeholder="https://example.com">
+
+                <label for="add-notes">Notes</label>
+                <textarea id="add-notes"
+                        name="notes"
+                        rows="3"></textarea>
+
+            </div>
+        </details>
+        <button type="submit" id="button-add" disabled>Submit</button>
+        </form>
+    </dialog>

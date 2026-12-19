@@ -1,0 +1,62 @@
+<aside id="stats-sidebar" class="stats-sidebar">
+
+    <div class="stats-header">
+        <h2>Application Overview</h2>
+        <button type="button" id="close-stats">×</button>
+    </div>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <label>Total Applications</label>
+            <p class="stat-number" data-target="{{total_applications}}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <label>Applied</label>
+            <p class="stat-number" data-target="{{applied_applications}}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <label>Accepted</label>
+            <p class="stat-number" data-target="{{accepted_applications}}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <label>Rejected</label>
+            <p class="stat-number" data-target="{{rejected_applications}}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <label>Interview</label>
+            <p class="stat-number" data-target="{{interview_applications}}">0</p>
+        </div>
+
+        <div class="stat-card">
+            <label>Follow up</label>
+            <p class="stat-number" data-target="{{followup_applications}}">0</p>
+        </div>
+
+    </div>
+
+    <div class="sidebar-account">
+        {% if current_user.is_authenticated %}
+            <div class="account-profile">
+                <div class="account-info">
+                <h3>{{ current_user.username }}</h3>
+                <p>{{ current_user.email }}</p>
+                </div>
+
+                <button type="button" id="open-profile" aria-label="Profile Settings">
+                    ⚙
+                </button>
+            </div>
+
+            <form method="post" action="{{ url_for('logout') }}">
+                <button type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{{ url_for('login') }}"></a>
+        {% endif %}
+    </div>
+</aside>

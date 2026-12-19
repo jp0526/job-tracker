@@ -1,0 +1,93 @@
+<dialog id="profile-dialog">
+    <form id="profile-form" action="{{ url_for('profile') }}" method="post" novalidate>
+        <button type="button" id="close-profile">&times;</button>
+        <label for="username">Username</label>
+            <input type="text" id="username" name="username" value="{{ current_user.username }}">
+            <small id="username-feedback" class="field-feedback"></small>
+        
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="{{ current_user.email }}">
+        <small id="email-feedback" class="field-feedback"></small>
+        
+       <details class="profile-password">
+            <summary>Change Password</summary>
+                <div class="profile-password-content">
+                    <label for="profile-current-password">Current Password</label>
+                        <div class="password-wrapper">
+                            <input type="password"
+                                id="profile-current-password"
+                                name="current_password">
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="profile-current-password"
+                                    aria-label="Show password">
+
+                                <svg class="eye-open" viewBox="0 0 24 24" style="display: none;">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+
+                                <svg class="eye-closed" viewBox="0 0 24 24">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                    <path d="M3 3l18 18"/>
+                                </svg>
+
+                            </button>
+                        </div>
+                        <small id="current-password-feedback" class="field-feedback"></small>
+
+                    <label for="profile-new-password">New Password</label>
+                        <div class="password-wrapper">
+                            <input type="password"
+                                id="profile-new-password"
+                                name="new_password">
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="profile-new-password"
+                                    aria-label="Show password">
+
+                                <svg class="eye-open" viewBox="0 0 24 24" style="display: none;">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+
+                                <svg class="eye-closed" viewBox="0 0 24 24">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                    <path d="M3 3l18 18"/>
+                                </svg>
+
+                            </button>
+                        </div>
+                        <small id="new-password-feedback" class="field-feedback"></small>
+
+                    <label for="profile-confirm-password">Confirm New Password</label>
+                        <div class="password-wrapper">
+                            <input type="password"
+                                id="profile-confirm-password"
+                                name="confirm_password">
+
+                            <button type="button"
+                                    class="toggle-password"
+                                    data-target="profile-confirm-password"
+                                    aria-label="Show password">
+
+                                <svg class="eye-open" viewBox="0 0 24 24" style="display: none;">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+
+                                <svg class="eye-closed" viewBox="0 0 24 24">
+                                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                                    <path d="M3 3l18 18"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <small id="confirm-password-feedback" class="field-feedback"></small>
+                </div>
+        </details>
+
+        <button type="submit" id="save-profile">Save Changes</button>
+    </form> 
+</dialog>

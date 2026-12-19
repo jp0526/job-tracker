@@ -1,3 +1,35 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
 __pycache__/
+*.py[cod]
+
+# Database files
 data/
 *.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local development and maintenance scripts
+create_initial_user.py
+seed.py
+updated_password.py

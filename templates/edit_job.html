@@ -1,6 +1,43 @@
-<form method="post">
-    <input type="text" name="job_name" placeholder="Job title" value="{{ job.name }}">
-    <input type="text" name="company_name" placeholder="Company" value="{{ job.company.name}}">
-    <input type="date" name="date_applied" value="{{ job.date_applied }}">
-    <button type="submit">Update</button>
+ <dialog id="edit-dialog">
+<form method="post" id="edit-form">
+    <button type="button" id="close-edit">&times;</button>
+    <h2>Edit Application</h2>
+    <input type="text" id="edit-job-name" name="job_name" placeholder="Job title">
+    <input type="text" id="edit-company-name" name="company_name" placeholder="Company">
+    <input type="date" id="edit-date-applied" name="date_applied">
+    <select name="status" id="edit-status">
+        {% for s in statuses %}
+           <option value="{{ s }}">{{ s }}</option>
+        {% endfor %}
+    </select>
+    <details class="optional-fields">
+        <summary>Additional Information (Optional)</summary>
+
+        <div class="optional-fields-content">
+
+            <label for="add-description">Job Description</label>
+            <textarea id="edit-description"
+                    name="description"
+                    rows="3"></textarea>
+
+            <label for="add-followup-date">Follow-up Date</label>
+            <input type="date"
+                id="edit-followup-date"
+                name="followup_date">
+
+            <label for="add-job-link">Job Posting Link</label>
+            <input type="url"
+                id="edit-job-link"
+                name="job_link"
+                placeholder="https://example.com">
+
+            <label for="add-notes">Notes</label>
+            <textarea id="edit-notes"
+                    name="notes"
+                    rows="3"></textarea>
+
+        </div>
+    </details>
+    <button type="submit" id="button-edit" disabled>Update</button>
 </form>
+</dialog>

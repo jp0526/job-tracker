@@ -1,0 +1,53 @@
+<dialog id="register-dialog">
+    <button type="button" id="close-register">×</button>
+    <h2>Create Account</h2>
+    <form action="{{url_for('register')}}" method="post">
+        <label for="user-email">Email</label>
+        <input type="email" name="email" id="user-email" required>
+
+        <label for="user-username">Username</label>
+        <input type="text" name="username" id="user-username" required>
+
+        <label for="user-password">Password</label>
+
+        <div class="password-wrapper">
+            <input type="password" name="password" id="user-password" required>
+
+            <button type="button" class="toggle-password" data-target="user-password">
+                <svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+
+                <svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                    <path d="M9.9 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a12.5 12.5 0 0 1-3.1 3.8"/>
+                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.9 10.9 0 0 0 4.1-.8"/>
+                </svg>
+            </button>
+        </div>
+
+        <label for="confirm-password">Confirm Password</label>
+
+        <div class="password-wrapper">
+            <input type="password" name="confirm_password" id="confirm-password" required>
+                    
+            <button type="button" class="toggle-password" data-target="confirm-password">
+                <svg class="eye-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+
+                <svg class="eye-closed" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3l18 18"/>
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                    <path d="M9.9 5.2A10.9 10.9 0 0 1 12 5c6.5 0 10 7 10 7a12.5 12.5 0 0 1-3.1 3.8"/>
+                    <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7a10.9 10.9 0 0 0 4.1-.8"/>
+                </svg>
+            </button>
+        </div>
+        <p id="password-error" class="form-error" role="alert"></p>
+        <button type="submit">Create Account</button>
+    </form>
+</dialog>   

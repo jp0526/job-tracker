@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Accepted Applications</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Date Applied</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job.name }}</td>
+            <td>{{ job.company.name }}</td>
+            <td>{{ job.date_applied }}</td>
+            <td><span class="badge badge-{{job.status | lower | replace(' ', '-')}}">{{job.status}}</span></td>
+            <td>
+                <button
+                    type="button"
+                    class="view-btn"
+                    data-id="{{ job.id }}"
+                    title="View Details"
+                    aria-label="View application details">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                    width="20" height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                </button>
+
+                <button
+                    type="button"
+                    class="delete-btn"
+                    data-action="{{ url_for('delete_job', job_id=job.id) }}"
+                    title="Delete"
+                    aria-label="Delete application">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                    width="20" height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round">
+
+                    <path d="M3 6h18"/>
+                    <path d="M8 6V4h8v2"/>
+                    <path d="M19 6l-1 14H6L5 6"/>
+                    <path d="M10 11v6"/>
+                    <path d="M14 11v6"/>
+                    </svg>
+                </button>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">Empty</td></tr>
+        {%endfor%}
+    </tbody>
+</table>
+{% endblock %}
+

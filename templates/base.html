@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!--Navigation bar-->
+    <nav>
+        <div class="nav-brand">
+            <button type="button" id="open-stats">☰</button>
+            <span>Job Tracker</span>
+        </div>
+        <div>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a id="open-add" href="{{ url_for('add_application') }}">Add Application</a>
+            <a href="{{ url_for('archive') }}">Archive</a>
+            <a href="{{ url_for('accepted_jobs') }}">Accepted Jobs</a>
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {%include "partials/stats_sidebar.html"%}
+    {%include "add_application.html"%}
+    {%include "edit_job.html"%}
+    {%include "delete_confirmation.html"%}
+    {%include "view_job.html"%}
+    {%include "partials/_flash_message.html"%}
+    {% include "profile.html" %}
+    
+
+
+    <script src="{{url_for('static', filename='app.js')}}"></script>
+</body>
+</html>

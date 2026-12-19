@@ -1,0 +1,316 @@
+# Job Tracker
+
+A web-based job application tracking system built with **Python, Flask, SQLAlchemy, JavaScript, and SQLite**. It helps users manage their job applications, monitor application progress, and keep their account information secure.
+
+## Features
+
+### Authentication & Account Management
+
+- User registration and login.
+- Secure password hashing.
+- User-specific account management.
+- Edit profile information.
+- Real-time username and email availability checking.
+- Real-time password validation.
+- Change password functionality.
+- Forgot password and email-based password reset using Gmail SMTP.
+- Time-limited password reset tokens.
+
+### Job Application Management
+
+- Add new job applications.
+- View application details.
+- Edit existing applications.
+- Delete applications.
+- Track application status:
+  - Applied
+  - Interview
+  - Follow up
+  - Accepted
+  - Rejected
+- Archive rejected applications.
+- View accepted applications.
+
+### Dashboard & Statistics
+
+- Application overview dashboard.
+- Application statistics sidebar.
+- Application counts categorized by status.
+- Interactive dashboard elements.
+
+### User Interface
+
+- Custom HTML dialogs.
+- Real-time form validation using JavaScript.
+- Inline validation feedback.
+- Custom password visibility toggles.
+- Flash notifications and toast messages.
+- Purple and lavender-themed interface.
+- CSS transitions and animations.
+
+## Tech Stack
+
+| Technology    | Purpose                                    |
+| ------------- | ------------------------------------------ |
+| Python        | Backend programming                        |
+| Flask         | Web framework                              |
+| SQLAlchemy    | ORM and database operations                |
+| SQLite        | Database                                   |
+| Alembic       | Database migrations                        |
+| Flask-Login   | User authentication and session management |
+| Werkzeug      | Password hashing and verification          |
+| JavaScript    | Frontend interactivity and validation      |
+| HTML5 & CSS3  | Structure and styling                      |
+| python-dotenv | Environment variable management            |
+| itsdangerous  | Secure, time-limited password reset tokens |
+| smtplib       | Email delivery through Gmail SMTP          |
+
+## Project Structure
+
+```text
+job-tracker/
+│
+├── app.py
+├── create_initial_user.py
+├── seed.py
+├── updated_password.py
+│
+├── .env
+├── .env.example
+├── .gitignore
+│
+├── alembic.ini
+│
+├── engine/
+│   └── engine.py
+│
+├── models/
+│   └── models.py
+│
+├── migrations/
+│   ├── env.py
+│   ├── script.py.mako
+│   └── versions/
+│
+├── data/
+│   └── job-tracker.db
+│
+├── static/
+│   ├── app.js
+│   ├── login.js
+│   ├── reset_password.js
+│   ├── style.css
+│   └── login.css
+│
+└── templates/
+    ├── login.html
+    ├── home.html
+    ├── archive.html
+    ├── accepted_application.html
+    ├── add_application.html
+    ├── edit_job.html
+    ├── view_job.html
+    ├── delete_job.html
+    └── reset_password.html
+```
+
+*Note: The structure above represents the main project files. Some templates and supporting files may vary as the project evolves.*
+
+## Installation & Setup
+
+### Prerequisites
+
+- Python 3.14 (used in the current development environment).
+- pip.
+- Git (optional).
+- Gmail account for password reset email functionality.
+
+SQLite is used for local database storage, so a separate database server is not required.
+
+### 1. Clone or Extract the Project
+
+If using Git:
+
+```bash
+git clone <repository-url>
+cd job-tracker
+```
+
+Alternatively, extract the project ZIP and navigate to its directory.
+
+### 2. Create a Virtual Environment
+
+**Windows PowerShell:**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install Dependencies
+
+Create a `requirements.txt` file containing:
+
+```text
+Flask
+Flask-Login
+SQLAlchemy
+Alembic
+Werkzeug
+itsdangerous
+python-dotenv
+```
+
+Then install the dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure Environment Variables
+
+Create a `.env` file in the project root directory, alongside `app.py`.
+
+Example:
+
+```env
+SECRET_KEY=your_persistent_secret_key
+
+MAIL_USERNAME=your_gmail@gmail.com
+MAIL_PASSWORD=your_google_app_password
+MAIL_SERVER=smtp.gmail.com
+MAIL_PORT=587
+```
+
+**Environment variable descriptions:**
+
+| Variable      | Description                                                            |
+| ------------- | ---------------------------------------------------------------------- |
+| SECRET_KEY    | Persistent Flask secret key used for signing sessions and reset tokens |
+| MAIL_USERNAME | Gmail account used to send password reset emails                       |
+| MAIL_PASSWORD | Google App Password used for SMTP authentication                       |
+| MAIL_SERVER   | Gmail SMTP server                                                      |
+| MAIL_PORT     | SMTP port using STARTTLS                                               |
+
+Generate a secure secret key using:
+
+```bash
+python -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Copy the generated value into `SECRET_KEY`.
+
+**Gmail configuration:**
+
+1. Enable 2-Step Verification on your Google Account.
+2. Generate a Google App Password.
+3. Use that App Password for `MAIL_PASSWORD`.
+
+Do not use your regular Gmail password.
+
+**Important:** Never upload or commit your actual `.env` file to GitHub.
+
+### 5. Set Up the Database
+
+The project uses SQLite and SQLAlchemy.
+
+If using the existing database, ensure the database file is located where the database engine configuration expects it.
+
+To create or update the database schema using Alembic:
+
+```bash
+alembic upgrade head
+```
+
+Run migrations from the project root directory.
+
+For a fresh installation, verify the database URL in `engine/engine.py` and `alembic.ini` before running migrations.
+
+### 6. Optional: Create Initial User and Seed Data
+
+The project includes helper scripts for development and testing.
+
+```bash
+python create_initial_user.py
+python seed.py
+```
+
+Review these scripts before running them, especially if they contain predefined credentials or existing database assumptions.
+
+`updated_password.py` is a password utility script. Review its contents before execution.
+
+### 7. Run the Application
+
+Start Flask:
+
+```bash
+python app.py
+```
+
+Open the local application in your browser:
+
+```text
+http://127.0.0.1:5000
+```
+
+You can now register an account, log in, and start managing job applications.
+
+## Password Reset Workflow
+
+The application supports email-based password recovery.
+
+1. The user selects **Forgot Password?** on the Login page.
+2. The user submits their registered email address.
+3. Flask searches for the associated account.
+4. If an account exists, the application generates a signed reset token.
+5. Gmail SMTP sends a password reset link.
+6. The user opens the reset link and enters a new password.
+7. Flask validates the token and updates the stored password hash.
+
+Reset tokens are configured to expire after **30 minutes**.
+
+## Security Considerations
+
+- Passwords are stored using Werkzeug password hashing.
+- Flask uses a persistent secret key loaded from environment variables.
+- Gmail credentials are stored in `.env`.
+- Password reset tokens are signed and time-limited.
+- Password reset responses avoid revealing whether an email address is registered.
+- Account-specific job records are associated with their respective users.
+
+Additional production security improvements should include password reset token one-time-use protection, request rate limiting, HTTPS, and stronger email delivery infrastructure.
+
+## Development Notes
+
+- Frontend validation is handled through JavaScript event listeners.
+- Backend validation is handled through Flask routes.
+- Fetch API is used for asynchronous validation requests.
+- JSON responses communicate validation results between Flask and JavaScript.
+- Database operations are managed through SQLAlchemy sessions.
+- Alembic manages database schema migrations.
+
+## Before Publishing to GitHub
+
+Check the following:
+
+- [ ] Remove `.env` from tracked Git files.
+- [ ] Add `.env` and `.venv/` to `.gitignore`.
+- [ ] Create a `.env.example` containing placeholder values only.
+- [ ] Add and verify `requirements.txt`.
+- [ ] Remove unnecessary duplicate database files.
+- [ ] Remove `__pycache__/` and `.pyc` files.
+- [ ] Remove personal credentials and test accounts.
+- [ ] Avoid uploading local database files containing personal information.
+- [ ] Review utility scripts for hardcoded credentials.
+- [ ] Make sure no real Gmail App Password or SECRET_KEY is committed.
+
+---
+
+**Job Tracker** — A personal project built to practice and apply Flask development, SQLAlchemy, JavaScript, database management, authentication, and frontend development.
