@@ -71,14 +71,10 @@ A web-based job application tracking system built with **Python, Flask, SQLAlche
 job-tracker/
 │
 ├── app.py
-├── create_initial_user.py
-├── seed.py
-├── updated_password.py
-│
-├── .env
+├── README.md
+├── requirements.txt
 ├── .env.example
 ├── .gitignore
-│
 ├── alembic.ini
 │
 ├── engine/
@@ -91,9 +87,6 @@ job-tracker/
 │   ├── env.py
 │   ├── script.py.mako
 │   └── versions/
-│
-├── data/
-│   └── job-tracker.db
 │
 ├── static/
 │   ├── app.js
@@ -109,9 +102,13 @@ job-tracker/
     ├── accepted_application.html
     ├── add_application.html
     ├── edit_job.html
+    ├── delete_confirmation.html
+    ├── forgot_password.html
+    ├── profile.html
+    ├── register.html
+    ├── reset_password.html
     ├── view_job.html
-    ├── delete_job.html
-    └── reset_password.html
+    └── partials/
 ```
 
 *Note: The structure above represents the main project files. Some templates and supporting files may vary as the project evolves.*
