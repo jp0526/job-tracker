@@ -259,6 +259,163 @@ http://127.0.0.1:5000
 
 You can now register an account, log in, and start managing job applications.
 
+
+## Running with Docker
+
+The project includes Docker support to build and run the Job Tracker application inside a container.
+
+### Prerequisites
+
+- Docker Desktop
+- Docker Engine running
+
+### 1. Configure Environment Variables
+
+Create a `.env` file using the provided `.env.example` template.
+
+**Windows PowerShell:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**macOS / Linux:**
+
+```bash
+cp .env.example .env
+```
+
+Update the `.env` file with your actual credentials:
+
+```env
+SECRET_KEY=your_persistent_secret_key
+
+MAIL_USERNAME=your_gmail@gmail.com
+MAIL_PASSWORD=your_google_app_password
+MAIL_SERVER=smtp.gmail.com
+MAIL_PORT=587
+```
+
+Never commit or share your actual `.env` file.
+
+### 2. Build the Docker Image
+
+From the project root directory, run:
+
+```bash
+docker build -t job-tracker .
+```
+
+**Command explanation:**
+
+- `docker build` builds the Docker image.
+- `-t job-tracker` assigns a name to the image.
+- `.` specifies the current directory as the build context.
+
+### 3. Run the Docker Container
+
+Run the following command:
+
+```bash
+docker run -d --name job-tracker -p 5000:5000 --env-file .env -v job-tracker-data:/job-tracker/data job-tracker
+```
+
+**Command explanation:**
+
+| Option | Purpose |
+|---|---|
+| `-d` | Runs the container in detached mode |
+| `--name job-tracker` | Assigns a name to the container |
+| `-p 5000:5000` | Maps host port 5000 to container port 5000 |
+| `--env-file .env` | Passes environment variables to the container |
+| `-v job-tracker-data:/job-tracker/data` | Mounts a persistent Docker volume for SQLite database storage |
+| `job-tracker` | Specifies the Docker image to run |
+
+### 4. Access the Application
+
+Open your browser and navigate to:
+
+```text
+http://localhost:5000
+```
+
+The Job Tracker application should now be accessible through your local browser.
+
+### 5. View Container Logs
+
+To monitor application logs:
+
+```bash
+docker logs -f job-tracker
+```
+
+Press `Ctrl + C` to stop following the logs. This does not stop the container.
+
+### 6. Stop and Start the Container
+
+Stop the container:
+
+```bash
+docker stop job-tracker
+```
+
+Start it again:
+
+```bash
+docker start job-tracker
+```
+
+Check running containers:
+
+```bash
+docker ps
+```
+
+### 7. Database Persistence Using Docker Volumes
+
+The application uses a Docker named volume called `job-tracker-data`.
+
+The volume is mounted inside the container at:
+
+```text
+/job-tracker/data
+```
+
+This keeps the SQLite database independent of the container's writable layer.
+
+Database records persist even when the container is stopped, removed, and recreated, provided the same Docker volume is reused.
+
+To view available Docker volumes:
+
+```bash
+docker volume ls
+```
+
+**Important:** Removing a container does not automatically remove its named volume. Avoid deleting `job-tracker-data` unless you intentionally want to remove its stored database.
+
+### 8. Rebuild the Image After Code Changes
+
+Whenever application code or Docker configuration changes, rebuild the image:
+
+```bash
+docker build -t job-tracker .
+```
+
+Remove the existing container:
+
+```bash
+docker rm -f job-tracker
+```
+
+Run a new container using the updated image:
+
+```bash
+docker run -d --name job-tracker -p 5000:5000 --env-file .env -v job-tracker-data:/job-tracker/data job-tracker
+```
+
+The existing `job-tracker-data` volume will be reused, preserving your SQLite database.
+
+
 ## Password Reset Workflow
 
 The application supports email-based password recovery.
